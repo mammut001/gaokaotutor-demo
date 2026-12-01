@@ -1,0 +1,9 @@
+{
+  "expo": {
+    "name": "GaokaoTutor Offline Demo",
+    "slug": "gaokaotutor-offline-demo",
+    "version": "0.1.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "light"
+  }
+}

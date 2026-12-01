@@ -25,4 +25,24 @@ The research prototype used two separate evaluations:
 
 [Read the evaluation methodology](https://cv.paytonpei.top/research/gaokaotutor).
 
-This repository contains only the synthetic demonstration. It does not contain benchmark items or responses, training or evaluation datasets, prompts from the prototype, weights, or logs.
+The demos do not include benchmark items or responses, training or evaluation datasets, prompts from the prototype, weights, or logs.
+
+## React Native / Expo mobile app
+
+`apps/mobile` is a sanitized snapshot of the original GaokaoTutor React Native interface. It keeps the original tutor screens, session flow, cards, and math rendering. It replaces the model connection with an offline engine for one original synthetic problem, two check questions, and scripted replies. It is not a general solver, an LLM client, or a benchmark reproduction. OCR, server connections, saved sessions, and production assets are intentionally absent.
+
+Use Node.js 22.13+ on the 22.x LTS line, or 24.3+ on the 24.x LTS line. Install dependencies once, then run the web demo or an Expo-compatible native development environment:
+
+```sh
+cd apps/mobile
+npm ci
+npm run web        # start the web demo
+npm run ios        # optional: use an installed iOS simulator
+npm run android    # optional: use an installed Android emulator
+npm run typecheck
+npm test
+```
+
+In the app, choose **填示例** (load example), then **下一步** (next) and **开始辅导** (start tutoring). The normal replies give hints; **给我完整讲解** requests a worked solution. **检查我是否真的会** opens the numeric practice check.
+
+The sample interaction runs locally without an API or model download. Package installation and any emulator setup are separate. Web, iOS, and Android bundles were exported; the native builds were not installed on a device. Metro may warn about bundled KaTeX font URLs. The copied Expo scaffold notice is in `apps/mobile/EXPO-TEMPLATE-LICENSE` and applies to the Expo template material.
